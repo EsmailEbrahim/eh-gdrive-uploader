@@ -4,7 +4,7 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Cross-platform Python CLI tool to upload files to Google Drive.
+Cross-platform Python CLI tool to upload and download files to/from Google Drive.
 
 By **Esmail Ebrahim Hamza** ([@EsmailEbrahim](https://github.com/EsmailEbrahim))
 
@@ -13,6 +13,8 @@ By **Esmail Ebrahim Hamza** ([@EsmailEbrahim](https://github.com/EsmailEbrahim))
 - Upload any file type (including large ZIP archives)
 - OAuth2 secure authentication (browser login once, reuse token)
 - Upload to specific Drive folders
+- Download files by ID
+- Search files by name
 - Rename files on upload
 - Cross-platform: Windows, Linux, macOS
 - Resumable uploads for reliability
@@ -44,8 +46,18 @@ eh-gdrive-uploader myfile.zip -f FOLDER_ID
 # Rename
 eh-gdrive-uploader myfile.zip -n newname.zip
 
+# Download
+eh-gdrive-uploader -d FILE_ID
+eh-gdrive-uploader -d FILE_ID -o ./downloads/
+
 # List files
-eh-gdrive-uploader --list
+eh-gdrive-uploader --list            # or -l
+
+# Search files
+eh-gdrive-uploader --search "doc"    # or -s
+
+# Version info
+eh-gdrive-uploader --version         # or -v
 
 # Setup help
 eh-gdrive-uploader --setup
@@ -133,6 +145,31 @@ python -m eh_gdrive_uploader.gdrive_upload "C:\Users\Me\Documents\archive.zip"
 ```bash
 # Get folder ID from Drive URL (last part after /folders/)
 python -m eh_gdrive_uploader.gdrive_upload backup.zip -f 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms
+```
+
+### Download from Google Drive
+```bash
+# Download file by ID (saves to current directory with original name)
+eh-gdrive-uploader -d FILE_ID
+
+# Download to specific directory (creates if doesn't exist)
+eh-gdrive-uploader -d FILE_ID -o ./downloads/
+
+# Download with new name
+eh-gdrive-uploader -d FILE_ID -o myfile.zip
+
+# Get file ID from list or URL (https://drive.google.com/file/d/FILE_ID/view)
+```
+> Note: Google Docs, Sheets, and Slides are automatically exported to Microsoft Office formats (.docx, .xlsx, .pptx).
+
+### Search Files
+
+```bash
+# Search files by name
+eh-gdrive-uploader --search "report"
+
+# Search with partial match
+eh-gdrive-uploader -s "backup"
 ```
 
 ### Rename on Upload
